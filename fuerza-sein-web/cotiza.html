@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizar Servicios | Fuerza Sein Ecuador</title>
+    <meta name="description" content="Solicite una cotización personalizada para servicios de seguridad privada. Evaluación gratuita en Guayaquil y todo Ecuador.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80') center/cover;
+            opacity: 0.08;
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #eab308 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-shine:hover::after { left: 100%; }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .step-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 5px;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6); }
+        }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+    
+    <header class="fixed top-0 w-full z-50 glass transition-all duration-300" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <i class="fas fa-shield-alt text-4xl text-yellow-500 pulse-glow rounded-full"></i>
+                    </div>
+                    <div>
+                        <a href="index.html" class="text-2xl font-black tracking-wider">FUERZA <span class="gradient-text">SEIN</span></a>
+                        <div class="text-xs text-slate-400 tracking-widest">SEGURIDAD DE ÉLITE</div>
+                    </div>
+                </div>
+                <div class="hidden lg:flex space-x-8 items-center">
+                    <a href="index.html" class="hover:text-yellow-500 transition font-medium">Inicio</a>
+                    <a href="servicios.html" class="hover:text-yellow-500 transition font-medium">Servicios</a>
+                    <a href="nosotros.html" class="hover:text-yellow-500 transition font-medium">Nosotros</a>
+                    <a href="galeria.html" class="hover:text-yellow-500 transition font-medium">Galería</a>
+                    <a href="cotiza.html" class="bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-900 px-6 py-3 rounded-full font-bold hover:shadow-2xl hover:shadow-yellow-500/50 transition btn-shine">
+                        <i class="fas fa-calculator mr-2"></i>Cotizar Ahora
+                    </a>
+                </div>
+                <button class="lg:hidden text-2xl" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 space-y-3">
+                <a href="index.html" class="block py-2 hover:text-yellow-500">Inicio</a>
+                <a href="servicios.html" class="block py-2 hover:text-yellow-500">Servicios</a>
+                <a href="nosotros.html" class="block py-2 hover:text-yellow-500">Nosotros</a>
+                <a href="galeria.html" class="block py-2 hover:text-yellow-500">Galería</a>
+                <a href="cotiza.html" class="block py-2 text-yellow-500 font-bold">Cotizar Ahora</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-bg min-h-[50vh] flex items-center pt-20">
+        <div class="container mx-auto px-6 hero-content text-center">
+            <div class="fade-up">
+                <div class="inline-flex items-center bg-yellow-500/10 border border-yellow-500/30 rounded-full px-4 py-2 mb-6">
+                    <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2 animate-pulse"></span>
+                    <span class="text-yellow-500 text-sm font-semibold tracking-wider">COTIZACIÓN PERSONALIZADA</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6">
+                    Solicite su <span class="font-display gradient-text">Cotización</span>
+                </h1>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                    Complete el formulario y reciba una propuesta personalizada en menos de 24 horas. Evaluación gratuita sin compromiso.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="step-card glass rounded-2xl p-6 text-center fade-up">
+                    <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-black text-slate-900">1</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Complete el Formulario</h4>
+                    <p class="text-slate-400 text-sm">Ingrese sus datos y requisitos de seguridad</p>
+                </div>
+
+                <div class="step-card glass rounded-2xl p-6 text-center fade-up" style="transition-delay: 0.1s;">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-black text-white">2</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Evaluación Gratuita</h4>
+                    <p class="text-slate-400 text-sm">Nuestros expertos analizan sus necesidades</p>
+                </div>
+
+                <div class="step-card glass rounded-2xl p-6 text-center fade-up" style="transition-delay: 0.2s;">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-black text-white">3</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Propuesta Personalizada</h4>
+                    <p class="text-slate-400 text-sm">Reciba un plan de seguridad a su medida</p>
+                </div>
+
+                <div class="step-card glass rounded-2xl p-6 text-center fade-up" style="transition-delay: 0.3s;">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-black text-white">4</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Implementación</h4>
+                    <p class="text-slate-400 text-sm">Comenzamos la protección de su empresa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gradient-to-b from-slate-950 to-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-5 gap-12">
+                
+                <div class="lg:col-span-2 space-y-6 fade-up">
+                    <h2 class="text-3xl font-black mb-6">Información de <span class="gradient-text">Contacto</span></h2>
+                    
+                    <a href="https://wa.me/593968476499" target="_blank" class="glass rounded-2xl p-6 flex items-center gap-4 hover:border-yellow-500/50 transition block">
+                        <div class="bg-green-500/20 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-whatsapp text-3xl text-green-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">WhatsApp Directo</h4>
+                            <p class="text-slate-400">+593 96 847 6499</p>
+                            <p class="text-yellow-500 text-sm font-semibold">Respuesta inmediata</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:fuerzaseingye@outlook.es" class="glass rounded-2xl p-6 flex items-center gap-4 hover:border-yellow-500/50 transition block">
+                        <div class="bg-blue-500/20 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-2xl text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Correo Electrónico</h4>
+                            <p class="text-slate-400 text-sm break-all">fuerzaseingye@outlook.es</p>
+                        </div>
+                    </a>
+
+                    <div class="glass rounded-2xl p-6 flex items-center gap-4">
+                        <div class="bg-yellow-500/20 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-2xl text-yellow-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Ubicación</h4>
+                            <p class="text-slate-400">Guayaquil, Ecuador</p>
+                            <p class="text-slate-500 text-sm">Cobertura a nivel nacional</p>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="font-bold mb-3">¿Por qué elegirnos?</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Evaluación 100% gratuita</li>
+                            <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Respuesta en menos de 24h</li>
+                            <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Propuesta sin compromiso</li>
+                            <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Personal certificado</li>
+                            <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Tecnología de punta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 fade-up" style="transition-delay: 0.2s;">
+                    <div class="glass rounded-2xl p-8 md:p-10">
+                        <h3 class="text-2xl font-bold mb-2">Formulario de Cotización</h3>
+                        <p class="text-slate-400 mb-8">Complete todos los campos para recibir una propuesta personalizada.</p>
+                        
+                        <form id="quoteForm" class="space-y-5">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Nombre Completo *</label>
+                                    <input type="text" id="nombre" required class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="Ej: Juan Pérez">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Cargo / Posición</label>
+                                    <input type="text" id="cargo" class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="Ej: Gerente de Seguridad">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Empresa *</label>
+                                    <input type="text" id="empresa" required class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="Nombre de su empresa">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Sector / Industria</label>
+                                    <select id="sector" class="form-input w-full px-4 py-3 rounded-lg text-white">
+                                        <option value="" class="bg-slate-900">Seleccione</option>
+                                        <option value="Banco" class="bg-slate-900">Banco / Financiero</option>
+                                        <option value="Industrial" class="bg-slate-900">Industrial / Manufactura</option>
+                                        <option value="Comercial" class="bg-slate-900">Comercial / Retail</option>
+                                        <option value="Construcción" class="bg-slate-900">Construcción</option>
+                                        <option value="Petrolera" class="bg-slate-900">Petrolera / Energía</option>
+                                        <option value="Salud" class="bg-slate-900">Salud / Hospital</option>
+                                        <option value="Educación" class="bg-slate-900">Educación</option>
+                                        <option value="Residencial" class="bg-slate-900">Residencial</option>
+                                        <option value="Otro" class="bg-slate-900">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="telefono" required class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="Ej: 0991234567">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Correo Electrónico *</label>
+                                    <input type="email" id="email" required class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="correo@empresa.com">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Ciudad / Ubicación *</label>
+                                    <input type="text" id="ciudad" required class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500" placeholder="Ej: Guayaquil">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Servicio de Interés *</label>
+                                    <select id="servicio" required class="form-input w-full px-4 py-3 rounded-lg text-white">
+                                        <option value="" class="bg-slate-900">Seleccione un servicio</option>
+                                        <option value="Seguridad Física" class="bg-slate-900">Seguridad Física (Guardias)</option>
+                                        <option value="Seguridad Electrónica" class="bg-slate-900">Seguridad Electrónica (CCTV/Alarmas)</option>
+                                        <option value="Transporte de Valores" class="bg-slate-900">Transporte de Valores</option>
+                                        <option value="Seguridad Marítima" class="bg-slate-900">Seguridad Marítima Portuaria</option>
+                                        <option value="Seguridad Industrial" class="bg-slate-900">Seguridad Industrial</option>
+                                        <option value="Seguridad Residencial" class="bg-slate-900">Seguridad Residencial</option>
+                                        <option value="Eventos" class="bg-slate-900">Seguridad para Eventos</option>
+                                        <option value="Escoltas" class="bg-slate-900">Escoltas y Protección Ejecutiva</option>
+                                        <option value="Consultoría" class="bg-slate-900">Consultoría en Seguridad</option>
+                                        <option value="Varios" class="bg-slate-900">Varios Servicios</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Número de Guardias Requeridos</label>
+                                    <select id="guardias" class="form-input w-full px-4 py-3 rounded-lg text-white">
+                                        <option value="" class="bg-slate-900">Seleccione</option>
+                                        <option value="1-5" class="bg-slate-900">1-5 guardias</option>
+                                        <option value="6-10" class="bg-slate-900">6-10 guardias</option>
+                                        <option value="11-20" class="bg-slate-900">11-20 guardias</option>
+                                        <option value="21-50" class="bg-slate-900">21-50 guardias</option>
+                                        <option value="50+" class="bg-slate-900">Más de 50 guardias</option>
+                                        <option value="No aplica" class="bg-slate-900">No aplica</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-slate-300">Presupuesto Estimado (USD)</label>
+                                    <select id="presupuesto" class="form-input w-full px-4 py-3 rounded-lg text-white">
+                                        <option value="" class="bg-slate-900">Seleccione</option>
+                                        <option value="500-1000" class="bg-slate-900">$500 - $1,000</option>
+                                        <option value="1000-3000" class="bg-slate-900">$1,000 - $3,000</option>
+                                        <option value="3000-5000" class="bg-slate-900">$3,000 - $5,000</option>
+                                        <option value="5000-10000" class="bg-slate-900">$5,000 - $10,000</option>
+                                        <option value="10000+" class="bg-slate-900">Más de $10,000</option>
+                                        <option value="No definido" class="bg-slate-900">No definido</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-slate-300">Detalles Adicionales *</label>
+                                <textarea id="detalles" required rows="4" class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-slate-500 resize-none" placeholder="Describa brevemente sus necesidades: tipo de instalación, horarios, requisitos especiales, etc."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-900 px-8 py-4 rounded-lg font-bold text-lg hover:shadow-2xl hover:shadow-yellow-500/50 transition transform hover:scale-[1.02] btn-shine flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                                Enviar Cotización por WhatsApp
+                            </button>
+                            <p class="text-center text-xs text-slate-500 mt-2">Sus datos están protegidos y solo serán usados para contactarle.</p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-shield-alt text-3xl text-yellow-500"></i>
+                        <div>
+                            <span class="text-xl font-black">FUERZA <span class="gradient-text">SEIN</span></span>
+                            <div class="text-xs text-slate-400">SEGURIDAD DE ÉLITE</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm">Protección integral para empresas que no pueden fallar.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><i class="fas fa-phone text-yellow-500 mr-2"></i>0968476499</li>
+                        <li><i class="fas fa-envelope text-yellow-500 mr-2"></i>fuerzaseingye@outlook.es</li>
+                        <li><i class="fas fa-map-marker-alt text-yellow-500 mr-2"></i>Guayaquil, Ecuador</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="index.html" class="hover:text-yellow-500">Inicio</a></li>
+                        <li><a href="servicios.html" class="hover:text-yellow-500">Servicios</a></li>
+                        <li><a href="nosotros.html" class="hover:text-yellow-500">Nosotros</a></li>
+                        <li><a href="cotiza.html" class="hover:text-yellow-500">Cotizar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Horario</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>Lunes a Viernes</li>
+                        <li>08:00 - 18:00</li>
+                        <li class="text-yellow-500 font-bold">Emergencias 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-500">
+                <p>&copy; 2026 Fuerza Sein. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/593968476499" target="_blank" class="fixed bottom-8 right-8 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition z-50 pulse-glow">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const cargo = document.getElementById('cargo').value;
+            const empresa = document.getElementById('empresa').value;
+            const sector = document.getElementById('sector').value;
+            const telefono = document.getElementById('telefono').value;
+            const email = document.getElementById('email').value;
+            const ciudad = document.getElementById('ciudad').value;
+            const servicio = document.getElementById('servicio').value;
+            const guardias = document.getElementById('guardias').value;
+            const presupuesto = document.getElementById('presupuesto').value;
+            const detalles = document.getElementById('detalles').value;
+
+            let text = `*NUEVA SOLICITUD DE COTIZACIÓN - FUERZA SEIN*%0A`;
+            text += `━━━━━━━━━━━━━━━━━━━━%0A`;
+            text += `*Nombre:* ${nombre}%0A`;
+            if(cargo) text += `*Cargo:* ${cargo}%0A`;
+            text += `*Empresa:* ${empresa}%0A`;
+            if(sector) text += `*Sector:* ${sector}%0A`;
+            text += `*Teléfono:* ${telefono}%0A`;
+            text += `*Email:* ${email}%0A`;
+            text += `*Ciudad:* ${ciudad}%0A`;
+            text += `*Servicio:* ${servicio}%0A`;
+            if(guardias) text += `*Guardias:* ${guardias}%0A`;
+            if(presupuesto) text += `*Presupuesto:* ${presupuesto}%0A`;
+            text += `*Detalles:* ${detalles}%0A`;
+            text += `━━━━━━━━━━━━━━━━━━━━`;
+
+            const whatsappURL = `https://wa.me/593968476499?text=${text}`;
+            window.open(whatsappURL, '_blank');
+            alert('¡Gracias! Se abrirá WhatsApp para enviar su solicitud.');
+            this.reset();
+        });
+    </script>
+    </footer>
+
+    <a href="https://wa.me/593968476499" target="_blank" class="fixed bottom-8 right-8 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition z-50 pulse-glow">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            // ... código existente ...
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+
+    <!-- 🍪 AÑADE ESTA LÍNEA AQUÍ -->
+    <script src="js/cookie-banner.js"></script>
+
+</body>
+</html>
